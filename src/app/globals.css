@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --line: #e3e6eb;
+  --ink: #171a1f;
+  --muted: #5f6672;
+  --accent: #1b64be;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6effb;
+
+  /* chart tokens (validated reference palette) */
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+
+  --pad: 1.25rem;
+  --row: 0.75rem;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0d10;
+  --surface: #16191e;
+  --surface-2: #1d2127;
+  --line: #2a2f37;
+  --ink: #eef0f3;
+  --muted: #9aa1ad;
+  --accent-soft: #1a2636;
+  --grid: #303030;
+  --axis: #474747;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  color-scheme: dark;
+}
+
+[data-accent="navy"] { --accent: #1b64be; }
+[data-accent="teal"] { --accent: #0f7b80; }
+[data-accent="slate"] { --accent: #3f4a5a; }
+[data-accent="indigo"] { --accent: #5140c9; }
+[data-accent="emerald"] { --accent: #0d7a3f; }
+.dark[data-accent="navy"] { --accent: #338ced; --accent-soft: #15253a; }
+.dark[data-accent="teal"] { --accent: #23a6ac; --accent-soft: #10292b; }
+.dark[data-accent="slate"] { --accent: #8a97ab; --accent-soft: #22272f; }
+.dark[data-accent="indigo"] { --accent: #8f82f0; --accent-soft: #221f3b; }
+.dark[data-accent="emerald"] { --accent: #2fbf6c; --accent-soft: #11291b; }
+.dark { --accent-ink: #0b0d10; }
+
+[data-accent="teal"]:not(.dark) { --accent-soft: #e2f3f3; }
+[data-accent="slate"]:not(.dark) { --accent-soft: #eceef2; }
+[data-accent="indigo"]:not(.dark) { --accent-soft: #ecebfc; }
+[data-accent="emerald"]:not(.dark) { --accent-soft: #e3f3e9; }
+
+[data-density="compact"] {
+  --pad: 0.875rem;
+  --row: 0.4rem;
+  font-size: 14px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-pad {
+  padding: var(--pad);
+}
+
+.row-pad {
+  padding-top: var(--row);
+  padding-bottom: var(--row);
+}
+
+input, select, textarea {
+  color: var(--ink);
+}
